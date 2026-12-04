@@ -18,7 +18,7 @@ function Section({
   return (
     <section id={id} className="scroll-mt-8">
       <h2 className="text-lg font-semibold text-foreground">{title}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground/70">
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted">
         {children}
       </div>
     </section>
@@ -33,8 +33,8 @@ export function PrivacyPolicy() {
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
           aria-hidden
         >
-          <div className="h-80 w-80 rounded-full bg-primary/15 blur-[100px] animate-glow-pulse" />
-          <div className="absolute h-56 w-56 rounded-full bg-orange/10 blur-[80px] animate-glow-pulse" />
+          <div className="h-80 w-80 rounded-full bg-primary/15 blur-[100px]" />
+          <div className="absolute h-56 w-56 rounded-full bg-[#1d4ed8]/12 blur-[80px]" />
         </div>
 
         <div className="relative w-full max-w-3xl">
@@ -42,22 +42,22 @@ export function PrivacyPolicy() {
             <Logo href={withBasePath("/")} priority />
           </div>
 
-          <article className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm sm:p-10">
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              <span className="text-gradient">Privacy Policy</span>
+          <article className="rounded-[1.75rem] border border-foreground/10 bg-white/85 p-8 shadow-lg shadow-primary/5 backdrop-blur-sm sm:p-10">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Privacy Policy
             </h1>
-            <p className="mt-3 text-sm text-foreground/50">
+            <p className="mt-3 text-sm text-muted">
               Last updated: {LAST_UPDATED}
             </p>
 
             <div className="mt-8 space-y-8">
-              <p className="text-sm leading-relaxed text-foreground/70">
+              <p className="text-sm leading-relaxed text-muted">
                 MyQuest (“we”, “us”) is the map for nearby micro activities:
                 quests you can discover, join, or host in the real world. This
                 policy explains what we collect on{" "}
                 <a
                   href={withBasePath("/")}
-                  className="text-accent underline-offset-2 hover:underline"
+                  className="font-semibold text-primary underline-offset-2 hover:underline"
                 >
                   myquest.live
                 </a>{" "}
@@ -71,7 +71,7 @@ export function PrivacyPolicy() {
                   email{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-accent underline-offset-2 hover:underline"
+                    className="font-semibold text-primary underline-offset-2 hover:underline"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -98,7 +98,7 @@ export function PrivacyPolicy() {
               </Section>
 
               <Section id="collect" title="3. Information we collect">
-                <p className="font-medium text-foreground/80">Website waitlist</p>
+                <p className="font-medium text-foreground">Website waitlist</p>
                 <p>
                   If you join the waitlist, we collect your email address and
                   an optional signup source (for example, that you signed up
@@ -106,7 +106,7 @@ export function PrivacyPolicy() {
                   record of your IP address and email so we can limit abuse
                   and spam. We do not store your raw IP address.
                 </p>
-                <p className="font-medium text-foreground/80">App accounts</p>
+                <p className="font-medium text-foreground">App accounts</p>
                 <p>
                   When you create an account, we collect your email address.
                   Your password is handled by our authentication provider and
@@ -114,21 +114,21 @@ export function PrivacyPolicy() {
                   minimal profile (such as a display name) that you choose to
                   add.
                 </p>
-                <p className="font-medium text-foreground/80">Location</p>
+                <p className="font-medium text-foreground">Location</p>
                 <p>
                   In the app, we use your location to show nearby quests and
                   to send interest-based alerts when a matching quest is
                   hosted around you. We do not track your location in the
                   background.
                 </p>
-                <p className="font-medium text-foreground/80">Quests and activity</p>
+                <p className="font-medium text-foreground">Quests and activity</p>
                 <p>
                   If you host a quest, we store what you publish: a map pin,
                   time, capacity, and description. If you join a quest, we
                   store that you are participating so hosts and other joiners
                   can see who is going.
                 </p>
-                <p className="font-medium text-foreground/80">
+                <p className="font-medium text-foreground">
                   Device and usage
                 </p>
                 <p>
@@ -232,7 +232,7 @@ export function PrivacyPolicy() {
                   request, email{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-accent underline-offset-2 hover:underline"
+                    className="font-semibold text-primary underline-offset-2 hover:underline"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -280,7 +280,7 @@ export function PrivacyPolicy() {
                   Questions about this policy or your data:{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-accent underline-offset-2 hover:underline"
+                    className="font-semibold text-primary underline-offset-2 hover:underline"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -293,7 +293,7 @@ export function PrivacyPolicy() {
           <p className="mt-8 text-center">
             <a
               href={withBasePath("/")}
-              className="text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
+              className="text-sm font-semibold text-muted transition-colors hover:text-foreground"
             >
               Back to homepage
             </a>

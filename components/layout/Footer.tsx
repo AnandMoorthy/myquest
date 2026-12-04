@@ -1,12 +1,6 @@
-import { Globe, Mail, Share2 } from "lucide-react";
+import { Mail } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { withBasePath } from "@/lib/basePath";
-
-const socialLinks = [
-  { icon: Share2, href: "#", label: "Share" },
-  { icon: Globe, href: "#", label: "Website" },
-  { icon: Mail, href: "mailto:hello@myquest.live", label: "Email" },
-];
 
 const footerLinks = [
   { label: "Privacy", href: withBasePath("/privacy") },
@@ -16,11 +10,11 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 px-6 py-12 lg:px-8">
+    <footer className="border-t border-foreground/8 bg-white/70 px-6 py-12 backdrop-blur-sm lg:px-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 sm:flex-row">
         <div className="flex flex-col items-center gap-3 sm:items-start">
           <Logo href="#" />
-          <p className="text-sm text-foreground/40">
+          <p className="text-sm text-muted">
             © {new Date().getFullYear()} MyQuest. All rights reserved.
           </p>
         </div>
@@ -30,25 +24,21 @@ export function Footer() {
             <a
               key={link.label}
               href={link.href}
-              className="text-sm text-foreground/50 transition-colors hover:text-foreground"
+              className="text-sm font-medium text-muted transition-colors hover:text-foreground"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex gap-4">
-          {socialLinks.map(({ icon: Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              aria-label={label}
-              className="rounded-lg p-2 text-foreground/50 transition-colors hover:bg-white/5 hover:text-foreground"
-            >
-              <Icon className="h-5 w-5" />
-            </a>
-          ))}
-        </div>
+        <a
+          href="mailto:hello@myquest.live"
+          aria-label="Email MyQuest"
+          className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-primary/10 hover:text-primary"
+        >
+          <Mail className="h-4 w-4" />
+          hello@myquest.live
+        </a>
       </div>
     </footer>
   );

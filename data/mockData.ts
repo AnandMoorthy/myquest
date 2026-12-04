@@ -1,152 +1,10 @@
 import {
-  Bell,
-  Compass,
   Handshake,
   MapPin,
-  Radio,
   Search,
-  Sparkles,
   UserPlus,
-  Users,
   type LucideIcon,
 } from "lucide-react";
-
-export type QuestPin = {
-  id: string;
-  emoji: string;
-  title: string;
-  duration: string;
-  distance: string;
-  joined: number;
-  /** Position within the hero map (percent) */
-  x: number;
-  y: number;
-  /** Optional override for quest info card position */
-  cardPlacement?: "above" | "below" | "left" | "right";
-  /** Hide below this breakpoint when the pin would overlap hero copy */
-  showFrom?: "md" | "lg";
-};
-
-/**
- * Hero safe zones (desktop):
- * - Left column (~0–52% x): headline + store buttons → pins only top-left (y < 30%)
- * - Center corridor (~52–70% x): open map between copy and right edge
- * - Right column (~70–94% x): primary pin field
- * - Avoid y > 68% on x < 50% (store button row)
- */
-export const questPins: QuestPin[] = [
-  {
-    id: "1",
-    emoji: "🎸",
-    title: "Guitar Jam",
-    duration: "1 hr",
-    distance: "0.6 km",
-    joined: 5,
-    x: 8,
-    y: 26,
-    cardPlacement: "right",
-    showFrom: "md",
-  },
-  {
-    id: "2",
-    emoji: "☕",
-    title: "Coffee Walk",
-    duration: "45 min",
-    distance: "0.3 km",
-    joined: 8,
-    x: 86,
-    y: 26,
-    cardPlacement: "below",
-  },
-  {
-    id: "3",
-    emoji: "🏸",
-    title: "Badminton Match",
-    duration: "1.5 hr",
-    distance: "1.2 km",
-    joined: 4,
-    x: 62,
-    y: 44,
-    cardPlacement: "below",
-    showFrom: "lg",
-  },
-  {
-    id: "4",
-    emoji: "🎬",
-    title: "Movie Night",
-    duration: "3 hr",
-    distance: "2.1 km",
-    joined: 12,
-    x: 88,
-    y: 52,
-    cardPlacement: "left",
-  },
-  {
-    id: "5",
-    emoji: "🚴",
-    title: "Morning Ride",
-    duration: "2 hr",
-    distance: "0.8 km",
-    joined: 6,
-    x: 72,
-    y: 66,
-    cardPlacement: "above",
-  },
-  {
-    id: "6",
-    emoji: "🎹",
-    title: "Piano Meetup",
-    duration: "1 hr",
-    distance: "1.5 km",
-    joined: 3,
-    x: 90,
-    y: 70,
-    cardPlacement: "left",
-  },
-];
-
-export type Feature = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-  highlight?: boolean;
-};
-
-export const features: Feature[] = [
-  {
-    icon: Compass,
-    title: "Discover nearby quests",
-    description: "Browse live activities on the map around you.",
-    highlight: true,
-  },
-  {
-    icon: MapPin,
-    title: "Host your own activities",
-    description: "Create a quest in minutes and invite people nearby.",
-  },
-  {
-    icon: Radio,
-    title: "Real time participation",
-    description: "See who's joining and when a quest starts.",
-    highlight: true,
-  },
-  {
-    icon: Sparkles,
-    title: "Micro social experiences",
-    description: "Small groups built for real connection.",
-  },
-  {
-    icon: Users,
-    title: "Lightweight real-world live meetups",
-    description: "Drop a pin, set a time, and meet up.",
-  },
-  {
-    icon: Bell,
-    title: "Interest-based alerts",
-    description: "Get notified when a matching quest is hosted nearby.",
-    highlight: true,
-  },
-];
 
 export type HowItWorksStep = {
   step: number;
@@ -158,24 +16,59 @@ export type HowItWorksStep = {
 export const howItWorksSteps: HowItWorksStep[] = [
   {
     step: 1,
-    title: "Discover a Quest",
+    title: "Open the map",
     description:
-      "Browse nearby pins on the map and find experiences that match your mood, from sports to study sessions.",
+      "See live quests near you — coffee walks, board games, pickup sports, and more.",
     icon: Search,
   },
   {
     step: 2,
-    title: "Join or Host",
+    title: "Join or host",
     description:
-      "Tap to join an existing quest or create your own in under two minutes and invite the community.",
+      "Tap into a nearby plan, or drop your own pin with a time and group size in under two minutes.",
     icon: UserPlus,
   },
   {
     step: 3,
-    title: "Meet & Explore",
+    title: "Meet in person",
     description:
-      "Show up, connect in person, and turn real-world live moments into memories you'll actually remember.",
+      "Show up, say hello, and turn a simple plan into a real hangout.",
     icon: Handshake,
+  },
+];
+
+export type DualPath = {
+  id: "discover" | "host";
+  title: string;
+  description: string;
+  points: string[];
+  icon: LucideIcon;
+};
+
+export const dualPaths: DualPath[] = [
+  {
+    id: "discover",
+    title: "Discover nearby quests",
+    description:
+      "Browse the map, filter by mood, and join something happening close by.",
+    points: [
+      "See who’s going before you commit",
+      "Join with one tap",
+      "Get alerts for interests you care about",
+    ],
+    icon: Search,
+  },
+  {
+    id: "host",
+    title: "Host your own meetup",
+    description:
+      "Share a plan you’re already excited about and invite people nearby.",
+    points: [
+      "Drop a pin and set a time",
+      "Choose group size (usually 4–12)",
+      "Go live in under two minutes",
+    ],
+    icon: MapPin,
   },
 ];
 
@@ -197,8 +90,13 @@ export const questCategories: QuestCategory[] = [
     description: "Pick-up games, runs, and gym buddies",
   },
   {
+    emoji: "🎲",
+    title: "Board games",
+    description: "Tabletop nights and living-room sessions",
+  },
+  {
     emoji: "🎸",
-    title: "Music & jam sessions",
+    title: "Music & jams",
     description: "Open mics, jam nights, and instrument swaps",
   },
   {
@@ -221,83 +119,7 @@ export const questCategories: QuestCategory[] = [
     title: "Outdoor adventures",
     description: "Rides, hikes, and sunset viewings",
   },
-  {
-    emoji: "🎨",
-    title: "Arts & creativity",
-    description: "Sketch walks, gallery visits, and crafts",
-  },
 ];
-
-export type FeedItem = {
-  id: string;
-  name: string;
-  action: "joined" | "hosted";
-  quest: string;
-  count?: number;
-  time: string;
-  avatar: string;
-};
-
-export const communityFeed: FeedItem[] = [
-  {
-    id: "1",
-    name: "Rahul",
-    action: "joined",
-    quest: "Sunset Ride",
-    time: "2m ago",
-    avatar: "R",
-  },
-  {
-    id: "2",
-    name: "Ananya",
-    action: "hosted",
-    quest: "Coffee Meetup",
-    time: "5m ago",
-    avatar: "A",
-  },
-  {
-    id: "3",
-    name: "Priya",
-    action: "joined",
-    quest: "Board Game Night",
-    count: 12,
-    time: "8m ago",
-    avatar: "P",
-  },
-  {
-    id: "4",
-    name: "Arjun",
-    action: "hosted",
-    quest: "Morning Yoga",
-    time: "12m ago",
-    avatar: "Ar",
-  },
-  {
-    id: "5",
-    name: "Meera",
-    action: "joined",
-    quest: "Street Food Walk",
-    time: "15m ago",
-    avatar: "M",
-  },
-  {
-    id: "6",
-    name: "Vikram",
-    action: "joined",
-    quest: "Guitar Jam",
-    count: 5,
-    time: "18m ago",
-    avatar: "V",
-  },
-];
-
-export function getActivityChips(feed: FeedItem[], limit = 4): string[] {
-  return feed.slice(0, limit).map((item) => {
-    const verb = item.action === "hosted" ? "hosted" : "joined";
-    const suffix = item.count ? ` · ${item.count} joined` : "";
-    return `${item.name} ${verb} ${item.quest}${suffix}`;
-  });
-}
 
 export type FaqItem = {
   id: string;
@@ -361,61 +183,14 @@ export const faqItems: FaqItem[] = [
 ];
 
 export const trustBullets = [
-  "Free to join during early access",
-  "Local quests only. No random DMs",
-  "Host a quest in under 2 minutes",
+  "Free during early access",
+  "Discover and host — equally easy",
+  "Real people, real places",
 ];
 
 export const navLinks = [
-  { label: "Features", href: "#features" },
+  { label: "Discover & Host", href: "#paths" },
   { label: "How it Works", href: "#howitworks" },
+  { label: "Moments", href: "#moments" },
   { label: "FAQ", href: "#faq" },
-];
-
-export type AppScreenshotId =
-  | "map"
-  | "quest-details"
-  | "chat"
-  | "notifications";
-
-export type AppScreenshot = {
-  id: AppScreenshotId;
-  title: string;
-  description: string;
-  /**
-   * Path under /public/screenshots. Leave unset to show the styled placeholder.
-   */
-  src?: string;
-  alt: string;
-};
-
-export const appScreenshots: AppScreenshot[] = [
-  {
-    id: "map",
-    title: "Map view",
-    description: "Browse live quests around you on the map.",
-    src: "/screenshots/map.png",
-    alt: "MyQuest map view showing nearby quest pins in Bengaluru",
-  },
-  {
-    id: "quest-details",
-    title: "Quest details",
-    description: "See who’s going, when it starts, and join in one tap.",
-    src: "/screenshots/quest-details.png",
-    alt: "MyQuest quest details for Cafe Hopping Quest",
-  },
-  {
-    id: "chat",
-    title: "Chat",
-    description: "Coordinate with the group before you meet up.",
-    src: "/screenshots/chat.png",
-    alt: "MyQuest in-quest chat for Cafe Hopping Quest",
-  },
-  {
-    id: "notifications",
-    title: "Notifications",
-    description: "Get alerted when a matching quest is hosted nearby.",
-    src: "/screenshots/notifications.png",
-    alt: "MyQuest notifications screen with nearby quest alerts",
-  },
 ];
