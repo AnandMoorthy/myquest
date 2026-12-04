@@ -32,11 +32,11 @@ export function SectionHeader({
       )}
     >
       {label && (
-        <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-primary">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           {label}
         </p>
       )}
-      <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
+      <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem] md:leading-tight">
         {title}
       </h2>
       {description && (

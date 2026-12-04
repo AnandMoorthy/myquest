@@ -26,12 +26,12 @@ export function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="mx-auto flex max-w-md items-center justify-center gap-3 rounded-[1.75rem] bg-white/80 px-6 py-5 text-foreground shadow-lg shadow-primary/10 ring-1 ring-foreground/8 transition-shadow hover:shadow-xl hover:shadow-primary/15"
+          className="mx-auto flex max-w-md items-center justify-center gap-3 rounded-[1.5rem] bg-white px-6 py-5 text-foreground shadow-[0_18px_44px_-24px_rgba(10,110,250,0.45)] ring-1 ring-foreground/6 transition-shadow hover:shadow-[0_22px_50px_-20px_rgba(10,110,250,0.55)]"
         >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <Mail className="h-5 w-5" aria-hidden />
           </span>
-          <span className="text-lg font-bold">{CONTACT_EMAIL}</span>
+          <span className="text-lg font-semibold">{CONTACT_EMAIL}</span>
         </motion.a>
       </div>
     </section>

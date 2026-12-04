@@ -66,7 +66,7 @@ export function ComingSoonModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 z-50 bg-[#0b1f33]/45 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-[#041433]/45 backdrop-blur-sm"
             aria-hidden="true"
           />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -78,7 +78,7 @@ export function ComingSoonModal() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-md rounded-3xl border border-foreground/10 bg-white p-8 shadow-2xl shadow-primary/15"
+              className="relative w-full max-w-md rounded-[1.75rem] border border-foreground/8 bg-white p-8 shadow-2xl shadow-primary/15"
             >
               <button
                 type="button"
@@ -92,14 +92,14 @@ export function ComingSoonModal() {
               {submitted ? (
                 <div className="text-center">
                   <div
-                    className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent/15 text-2xl"
+                    className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-2xl text-primary"
                     aria-hidden
                   >
                     ✓
                   </div>
                   <h2
                     id="modal-title"
-                    className="font-display text-xl font-bold text-foreground"
+                    className="font-display text-xl font-semibold text-foreground"
                   >
                     You&apos;re on the list!
                   </h2>
@@ -110,12 +110,12 @@ export function ComingSoonModal() {
               ) : (
                 <>
                   <div className="text-center">
-                    <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-primary">
+                    <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                       Coming soon
                     </p>
                     <h2
                       id="modal-title"
-                      className="font-display text-2xl font-bold text-foreground"
+                      className="font-display text-2xl font-semibold text-foreground"
                     >
                       Join the waitlist
                     </h2>
@@ -133,7 +133,7 @@ export function ComingSoonModal() {
                       required
                       disabled={isSubmitting}
                       aria-label="Email address"
-                      className="w-full rounded-2xl border border-foreground/12 bg-background px-4 py-3 text-foreground placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="w-full rounded-full border border-foreground/12 bg-background px-4 py-3 text-foreground placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-60"
                     />
                     <input
                       type="text"
@@ -146,7 +146,7 @@ export function ComingSoonModal() {
                     {errorMessage && (
                       <p
                         role="alert"
-                        className="rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm text-[#b53a2e]"
+                        className="rounded-2xl border border-red-500/20 bg-red-50 px-4 py-3 text-sm text-red-700"
                       >
                         {errorMessage}
                       </p>

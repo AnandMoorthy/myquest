@@ -34,17 +34,19 @@ export function Logo({
         <span className="flex flex-col items-start leading-tight">
           <span
             className={cn(
-              "font-display text-lg font-bold tracking-tight",
+              "font-display text-lg font-semibold tracking-tight",
               inverted ? "text-white" : "text-foreground"
             )}
           >
             My
-            <span className={inverted ? "text-sun" : "text-primary"}>Quest</span>
+            <span className={inverted ? "text-white" : "text-primary"}>
+              Quest
+            </span>
           </span>
           <span
             className={cn(
-              "text-[11px] font-semibold tracking-wide",
-              inverted ? "text-white/75" : "text-muted"
+              "text-[11px] font-medium tracking-wide",
+              inverted ? "text-white/70" : "text-muted"
             )}
           >
             Discover. Join. Host.
@@ -58,7 +60,7 @@ export function Logo({
     <a
       href={href}
       className={cn(
-        "flex cursor-pointer items-center gap-2.5 font-bold",
+        "flex cursor-pointer items-center gap-2.5 font-semibold",
         inverted ? "text-white" : "text-foreground",
         className
       )}

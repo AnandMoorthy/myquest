@@ -42,7 +42,6 @@ export type DualPath = {
   title: string;
   description: string;
   points: string[];
-  accent: "primary" | "coral";
   icon: LucideIcon;
 };
 
@@ -57,7 +56,6 @@ export const dualPaths: DualPath[] = [
       "Join with one tap",
       "Get alerts for interests you care about",
     ],
-    accent: "primary",
     icon: Search,
   },
   {
@@ -70,7 +68,6 @@ export const dualPaths: DualPath[] = [
       "Choose group size (usually 4–12)",
       "Go live in under two minutes",
     ],
-    accent: "coral",
     icon: MapPin,
   },
 ];

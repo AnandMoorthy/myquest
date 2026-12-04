@@ -22,17 +22,13 @@ export function Moments() {
           viewport={viewportOnce}
           className="grid auto-rows-[220px] gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:auto-rows-[260px]"
         >
-          {momentImages.map((moment, index) => (
+          {momentImages.map((moment) => (
             <motion.figure
               key={moment.src}
               variants={fadeUp}
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 260, damping: 22 }}
-              className={
-                index === 0 || index === 3
-                  ? "relative overflow-hidden rounded-[1.75rem] sm:col-span-2 lg:col-span-1"
-                  : "relative overflow-hidden rounded-[1.75rem]"
-              }
+              whileHover={{ scale: 1.015 }}
+              transition={{ type: "spring", stiffness: 280, damping: 24 }}
+              className="relative overflow-hidden rounded-[1.5rem]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -41,11 +37,11 @@ export function Moments() {
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1f33]/80 to-transparent px-4 pb-4 pt-12">
-                <span className="text-xs font-bold uppercase tracking-wider text-sun">
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041433]/80 to-transparent px-4 pb-4 pt-14">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">
                   {moment.setting}
                 </span>
-                <p className="font-display text-lg font-bold text-white">
+                <p className="font-display text-lg font-semibold text-white">
                   {moment.label}
                 </p>
               </figcaption>

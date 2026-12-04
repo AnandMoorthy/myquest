@@ -32,7 +32,7 @@ function FaqAccordionItem({
         aria-expanded={isOpen}
         className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
       >
-        <span className="font-semibold text-foreground">{question}</span>
+        <span className="font-medium text-foreground">{question}</span>
         <ChevronDown
           className={cn(
             "h-5 w-5 shrink-0 text-muted transition-transform duration-200",
@@ -89,7 +89,7 @@ export function FAQ() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="rounded-[1.75rem] bg-white/80 px-6 shadow-lg shadow-primary/5 ring-1 ring-foreground/8"
+          className="rounded-[1.5rem] bg-white px-6 shadow-[0_20px_50px_-28px_rgba(10,110,250,0.35)] ring-1 ring-foreground/6"
         >
           {faqItems.map((item) => (
             <FaqAccordionItem

@@ -34,7 +34,7 @@ export function TermsOfUse() {
           aria-hidden
         >
           <div className="h-80 w-80 rounded-full bg-primary/15 blur-[100px]" />
-          <div className="absolute h-56 w-56 rounded-full bg-sun/20 blur-[80px]" />
+          <div className="absolute h-56 w-56 rounded-full bg-[#1d4ed8]/12 blur-[80px]" />
         </div>
 
         <div className="relative w-full max-w-3xl">

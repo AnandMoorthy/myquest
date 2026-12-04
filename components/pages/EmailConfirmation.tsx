@@ -47,10 +47,10 @@ export function EmailConfirmation() {
       >
         <div
           className={`h-80 w-80 rounded-full blur-[100px] ${
-            isError ? "bg-coral/20" : "bg-primary/15"
+            isError ? "bg-red-500/15" : "bg-primary/15"
           }`}
         />
-        <div className="absolute h-56 w-56 rounded-full bg-sun/25 blur-[80px]" />
+        <div className="absolute h-56 w-56 rounded-full bg-[#1d4ed8]/15 blur-[80px]" />
       </div>
 
       <motion.div
@@ -79,8 +79,8 @@ export function EmailConfirmation() {
             </div>
           ) : isError ? (
             <>
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-coral/15">
-                <AlertCircle className="h-9 w-9 text-coral" aria-hidden />
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-red-500/10">
+                <AlertCircle className="h-9 w-9 text-red-600" aria-hidden />
               </div>
 
               <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">

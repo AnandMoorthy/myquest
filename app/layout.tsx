@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Fraunces, Nunito } from "next/font/google";
+import { Figtree, Sora } from "next/font/google";
 import { withBasePath } from "@/lib/basePath";
 import { ModalProvider } from "@/components/providers/ModalProvider";
 import { ComingSoonModal } from "@/components/ui/ComingSoonModal";
 import "./globals.css";
 
-const nunito = Nunito({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-nunito",
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const sora = Sora({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-sora",
   display: "swap",
 });
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     : undefined,
   title: "MyQuest | Meet people nearby through real-world quests",
   description:
-    "Discover nearby quests or host your own meetup in minutes. MyQuest is the bright, social map for real-world hangouts — coffee walks, board games, sports, and more.",
+    "Discover nearby quests or host your own meetup in minutes. MyQuest helps you find and create real-world hangouts — coffee walks, board games, sports, and more.",
   icons: {
     icon: [
       {
@@ -65,7 +65,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${nunito.variable} ${fraunces.variable} h-full scroll-smooth`}
+      className={`${figtree.variable} ${sora.variable} h-full scroll-smooth`}
       suppressHydrationWarning
     >
       <body className="min-h-full font-sans antialiased" suppressHydrationWarning>

@@ -11,21 +11,20 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[100svh] overflow-hidden">
-      {/* Full-bleed people photo — one composition */}
       <div className="absolute inset-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={heroImage.src}
           alt={heroImage.alt}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[center_35%]"
           fetchPriority="high"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#071828]/72 via-[#0b1f33]/28 to-[#0693e3]/15"
+          className="absolute inset-0 bg-gradient-to-t from-[#041433]/85 via-[#0a6efa]/35 to-[#0a6efa]/20"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,200,61,0.35),transparent_50%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(10,110,250,0.35),transparent_55%)]"
           aria-hidden
         />
       </div>
@@ -35,20 +34,20 @@ export function Hero() {
           initial="hidden"
           animate="visible"
           variants={{
-            visible: { transition: { staggerChildren: 0.14 } },
+            visible: { transition: { staggerChildren: 0.12 } },
           }}
           className="max-w-2xl"
         >
           <motion.p
             variants={fadeUp}
-            className="font-display text-5xl font-bold leading-none tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl"
+            className="font-display text-5xl font-semibold leading-none tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl"
           >
-            My<span className="text-sun">Quest</span>
+            My<span className="text-white">Quest</span>
           </motion.p>
 
           <motion.h1
             variants={fadeUp}
-            className="mt-5 max-w-xl font-display text-2xl font-semibold leading-snug text-white sm:text-3xl md:text-4xl"
+            className="mt-5 max-w-xl font-display text-2xl font-medium leading-snug text-white sm:text-3xl md:text-4xl"
           >
             Meet people nearby through real-world hangouts.
           </motion.h1>
@@ -66,14 +65,14 @@ export function Hero() {
           >
             <Button
               onClick={openModal}
-              variant="sun"
+              variant="onDark"
               className="px-7 py-3 text-base"
             >
               Join the waitlist
             </Button>
             <a
               href="#howitworks"
-              className="inline-flex items-center justify-center rounded-2xl px-5 py-3 text-sm font-bold text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold text-white/90 transition-colors hover:bg-white/10 hover:text-white"
             >
               See how it works
             </a>
