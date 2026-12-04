@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0f;
-  --foreground: #f4f4f5;
-  --primary: #3b82f6;
-  --accent: #60a5fa;
-  --orange: #f59e0b;
-  --surface: #0f1117;
-  --muted: #71717a;
-  --border: rgba(255, 255, 255, 0.08);
+  --background: #eef7ff;
+  --foreground: #0b1f33;
+  --primary: #0693e3;
+  --accent: #00b894;
+  --coral: #ff6b5a;
+  --sun: #ffc83d;
+  --surface: #ffffff;
+  --muted: #5a6b7d;
+  --border: rgba(11, 31, 51, 0.1);
+  --sky-top: #9fd4ff;
+  --sky-mid: #dff0ff;
+  --sky-warm: #fff4e0;
 }
 
 @theme inline {
@@ -16,22 +20,33 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-accent: var(--accent);
-  --color-orange: var(--orange);
+  --color-coral: var(--coral);
+  --color-sun: var(--sun);
   --color-surface: var(--surface);
   --color-muted: var(--muted);
-  --font-sans: var(--font-jakarta);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fraunces);
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(120% 80% at 10% -10%, var(--sky-top) 0%, transparent 55%),
+    radial-gradient(90% 60% at 95% 5%, var(--sky-warm) 0%, transparent 45%),
+    radial-gradient(70% 50% at 50% 100%, #d4f5ea 0%, transparent 50%),
+    var(--background);
   color: var(--foreground);
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-nunito), ui-rounded, "Nunito", sans-serif;
   overflow-x: hidden;
+  min-height: 100%;
+}
+
+.font-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
 }
 
 button:not(:disabled),
@@ -40,95 +55,78 @@ a[href],
   cursor: pointer;
 }
 
-@keyframes glow-pulse {
+@keyframes float-soft {
   0%,
   100% {
-    opacity: 0.4;
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
     transform: scale(1);
+    opacity: 0.85;
   }
   50% {
-    opacity: 0.7;
-    transform: scale(1.05);
+    transform: scale(1.25);
+    opacity: 1;
   }
 }
 
-@keyframes grid-drift {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 40px 40px;
-  }
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
 }
 
-.animate-glow-pulse {
-  animation: glow-pulse 8s ease-in-out infinite;
-}
-
-.animate-grid-drift {
-  animation: grid-drift 20s linear infinite;
-}
-
-@keyframes map-drift {
-  0% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(-1.5%, -1%);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-
-.animate-map-drift {
-  animation: map-drift 90s ease-in-out infinite;
+.animate-pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-map-drift {
+  .animate-float-soft,
+  .animate-pulse-dot {
     animation: none;
   }
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.text-gradient {
+.text-brand {
   background: linear-gradient(
-    135deg,
-    #ffffff 0%,
-    #60a5fa 45%,
-    #3b82f6 75%,
-    #f59e0b 100%
+    120deg,
+    var(--primary) 0%,
+    #2bb0f0 40%,
+    var(--accent) 100%
   );
+  background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.text-gradient-orange {
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.section-shell {
+  position: relative;
 }
 
-.section-band {
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.section-divider {
-  height: 1px;
+.section-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
-    90deg,
+    180deg,
     transparent 0%,
-    var(--primary) 25%,
-    var(--orange) 75%,
+    rgba(255, 255, 255, 0.45) 40%,
     transparent 100%
   );
-  opacity: 0.5;
+  pointer-events: none;
 }

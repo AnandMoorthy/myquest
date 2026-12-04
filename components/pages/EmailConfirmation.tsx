@@ -41,13 +41,16 @@ export function EmailConfirmation() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
+      <div
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        aria-hidden
+      >
         <div
-          className={`h-80 w-80 rounded-full blur-[100px] animate-glow-pulse ${
-            isError ? "bg-orange/15" : "bg-primary/15"
+          className={`h-80 w-80 rounded-full blur-[100px] ${
+            isError ? "bg-coral/20" : "bg-primary/15"
           }`}
         />
-        <div className="absolute h-56 w-56 rounded-full bg-orange/10 blur-[80px] animate-glow-pulse" />
+        <div className="absolute h-56 w-56 rounded-full bg-sun/25 blur-[80px]" />
       </div>
 
       <motion.div
@@ -62,24 +65,28 @@ export function EmailConfirmation() {
 
         <motion.div
           variants={fadeUp}
-          className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-sm sm:p-10"
+          className="rounded-[1.75rem] border border-foreground/10 bg-white/85 p-8 text-center shadow-lg shadow-primary/5 backdrop-blur-sm sm:p-10"
         >
           {isPending ? (
-            <div className="py-8" aria-busy="true" aria-label="Loading confirmation status">
-              <div className="mx-auto h-16 w-16 animate-pulse rounded-full bg-white/10" />
-              <div className="mx-auto mt-6 h-8 w-48 animate-pulse rounded-lg bg-white/10" />
-              <div className="mx-auto mt-4 h-4 w-full max-w-sm animate-pulse rounded bg-white/5" />
+            <div
+              className="py-8"
+              aria-busy="true"
+              aria-label="Loading confirmation status"
+            >
+              <div className="mx-auto h-16 w-16 animate-pulse rounded-full bg-foreground/10" />
+              <div className="mx-auto mt-6 h-8 w-48 animate-pulse rounded-lg bg-foreground/10" />
+              <div className="mx-auto mt-4 h-4 w-full max-w-sm animate-pulse rounded bg-foreground/5" />
             </div>
           ) : isError ? (
             <>
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-orange/15">
-                <AlertCircle className="h-9 w-9 text-orange" aria-hidden />
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-coral/15">
+                <AlertCircle className="h-9 w-9 text-coral" aria-hidden />
               </div>
 
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                <span className="text-gradient-orange">Couldn&apos;t confirm email</span>
+              <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Couldn&apos;t confirm email
               </h1>
-              <p className="mt-4 text-foreground/60">
+              <p className="mt-4 text-muted">
                 {getEmailConfirmationErrorMessage(errorParams)}
               </p>
             </>
@@ -89,12 +96,12 @@ export function EmailConfirmation() {
                 <CheckCircle2 className="h-9 w-9 text-primary" aria-hidden />
               </div>
 
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                <span className="text-gradient">Email confirmed</span>
+              <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Email confirmed
               </h1>
-              <p className="mt-4 text-foreground/60">
-                Your account is verified. Open the MyQuest app and sign in with the
-                email and password you used when signing up.
+              <p className="mt-4 text-muted">
+                Your account is verified. Open the MyQuest app and sign in with
+                the email and password you used when signing up.
               </p>
 
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -109,7 +116,7 @@ export function EmailConfirmation() {
           <motion.p variants={fadeUp} className="mt-8 text-center">
             <a
               href={withBasePath("/")}
-              className="text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
+              className="text-sm font-semibold text-muted transition-colors hover:text-foreground"
             >
               Back to homepage
             </a>

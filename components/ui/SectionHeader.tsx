@@ -8,20 +8,16 @@ type SectionHeaderProps = {
   label?: string;
   title: string;
   description?: string;
-  intro?: string;
   className?: string;
   centered?: boolean;
-  accentLabel?: boolean;
 };
 
 export function SectionHeader({
   label,
   title,
   description,
-  intro,
   className,
   centered = true,
-  accentLabel = false,
 }: SectionHeaderProps) {
   return (
     <motion.div
@@ -36,27 +32,15 @@ export function SectionHeader({
       )}
     >
       {label && (
-        <span
-          className={cn(
-            "mb-3 inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest",
-            accentLabel
-              ? "bg-orange/10 text-orange"
-              : "bg-primary/10 text-accent"
-          )}
-        >
+        <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-primary">
           {label}
-        </span>
+        </p>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-lg text-foreground/60">{description}</p>
-      )}
-      {intro && (
-        <p className="mt-3 text-base leading-relaxed text-foreground/50">
-          {intro}
-        </p>
+        <p className="mt-4 text-lg leading-relaxed text-muted">{description}</p>
       )}
     </motion.div>
   );

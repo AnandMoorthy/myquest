@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Nunito } from "next/font/google";
 import { withBasePath } from "@/lib/basePath";
-import { BackgroundMap } from "@/components/map/BackgroundMap";
 import { ModalProvider } from "@/components/providers/ModalProvider";
 import { ComingSoonModal } from "@/components/ui/ComingSoonModal";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const nunito = Nunito({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-nunito",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -16,9 +21,9 @@ export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL
     ? new URL(process.env.NEXT_PUBLIC_SITE_URL)
     : undefined,
-  title: "MyQuest | Discover real-world live experiences around you",
+  title: "MyQuest | Meet people nearby through real-world quests",
   description:
-    "Join nearby micro activities or host your own quests in minutes. MyQuest is the map for real-world live connection. Discover, host, and meet people around you.",
+    "Discover nearby quests or host your own meetup in minutes. MyQuest is the bright, social map for real-world hangouts — coffee walks, board games, sports, and more.",
   icons: {
     icon: [
       {
@@ -36,9 +41,9 @@ export const metadata: Metadata = {
     apple: withBasePath("/apple-icon.png"),
   },
   openGraph: {
-    title: "MyQuest | Discover real-world live experiences around you",
+    title: "MyQuest | Meet people nearby through real-world quests",
     description:
-      "Join nearby micro activities or host your own quests. Discover, host, and meet people around you.",
+      "Discover nearby quests or host your own meetup in minutes. Coffee walks, board games, sports, and more.",
     images: [
       { url: withBasePath("/og.png"), width: 1200, height: 630, alt: "MyQuest" },
     ],
@@ -47,7 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "MyQuest",
-    description: "Discover real-world live experiences around you.",
+    description: "Discover nearby quests or host your own meetup in minutes.",
     images: [withBasePath("/og.png")],
   },
 };
@@ -60,16 +65,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="dark h-full scroll-smooth"
+      className={`${nunito.variable} ${fraunces.variable} h-full scroll-smooth`}
       suppressHydrationWarning
     >
-      <body
-        className={`${plusJakarta.variable} min-h-full font-sans antialiased`}
-        suppressHydrationWarning
-      >
-        <BackgroundMap />
+      <body className="min-h-full font-sans antialiased" suppressHydrationWarning>
         <ModalProvider>
-          <div className="relative z-10">{children}</div>
+          {children}
           <ComingSoonModal />
         </ModalProvider>
       </body>

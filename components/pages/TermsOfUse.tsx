@@ -18,7 +18,7 @@ function Section({
   return (
     <section id={id} className="scroll-mt-8">
       <h2 className="text-lg font-semibold text-foreground">{title}</h2>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground/70">
+      <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted">
         {children}
       </div>
     </section>
@@ -33,8 +33,8 @@ export function TermsOfUse() {
           className="pointer-events-none absolute inset-0 flex items-center justify-center"
           aria-hidden
         >
-          <div className="h-80 w-80 rounded-full bg-primary/15 blur-[100px] animate-glow-pulse" />
-          <div className="absolute h-56 w-56 rounded-full bg-orange/10 blur-[80px] animate-glow-pulse" />
+          <div className="h-80 w-80 rounded-full bg-primary/15 blur-[100px]" />
+          <div className="absolute h-56 w-56 rounded-full bg-sun/20 blur-[80px]" />
         </div>
 
         <div className="relative w-full max-w-3xl">
@@ -42,20 +42,20 @@ export function TermsOfUse() {
             <Logo href={withBasePath("/")} priority />
           </div>
 
-          <article className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm sm:p-10">
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              <span className="text-gradient">Terms of Use</span>
+          <article className="rounded-[1.75rem] border border-foreground/10 bg-white/85 p-8 shadow-lg shadow-primary/5 backdrop-blur-sm sm:p-10">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Terms of Use
             </h1>
-            <p className="mt-3 text-sm text-foreground/50">
+            <p className="mt-3 text-sm text-muted">
               Last updated: {LAST_UPDATED}
             </p>
 
             <div className="mt-8 space-y-8">
-              <p className="text-sm leading-relaxed text-foreground/70">
+              <p className="text-sm leading-relaxed text-muted">
                 These terms apply when you use MyQuest: the website at{" "}
                 <a
                   href={withBasePath("/")}
-                  className="text-accent underline-offset-2 hover:underline"
+                  className="font-semibold text-primary underline-offset-2 hover:underline"
                 >
                   myquest.live
                 </a>
@@ -71,7 +71,7 @@ export function TermsOfUse() {
                   these terms:{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-accent underline-offset-2 hover:underline"
+                    className="font-semibold text-primary underline-offset-2 hover:underline"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -153,7 +153,7 @@ export function TermsOfUse() {
                   we grow. If something feels wrong, leave and contact us at{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-accent underline-offset-2 hover:underline"
+                    className="font-semibold text-primary underline-offset-2 hover:underline"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -227,7 +227,7 @@ export function TermsOfUse() {
                   How we collect and use information is explained in our{" "}
                   <a
                     href={withBasePath("/privacy")}
-                    className="text-accent underline-offset-2 hover:underline"
+                    className="font-semibold text-primary underline-offset-2 hover:underline"
                   >
                     Privacy Policy
                   </a>
@@ -249,7 +249,7 @@ export function TermsOfUse() {
                   Questions about these terms:{" "}
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
-                    className="text-accent underline-offset-2 hover:underline"
+                    className="font-semibold text-primary underline-offset-2 hover:underline"
                   >
                     {CONTACT_EMAIL}
                   </a>
@@ -262,7 +262,7 @@ export function TermsOfUse() {
           <p className="mt-8 text-center">
             <a
               href={withBasePath("/")}
-              className="text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
+              className="text-sm font-semibold text-muted transition-colors hover:text-foreground"
             >
               Back to homepage
             </a>

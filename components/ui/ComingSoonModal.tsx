@@ -66,7 +66,7 @@ export function ComingSoonModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-[#0b1f33]/45 backdrop-blur-sm"
             aria-hidden="true"
           />
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -78,43 +78,50 @@ export function ComingSoonModal() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="glass relative w-full max-w-md rounded-2xl p-8 shadow-2xl shadow-primary/20"
+              className="relative w-full max-w-md rounded-3xl border border-foreground/10 bg-white p-8 shadow-2xl shadow-primary/15"
             >
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Close modal"
-                className="absolute right-4 top-4 rounded-lg p-1 text-foreground/50 transition-colors hover:bg-white/10 hover:text-foreground"
+                className="absolute right-4 top-4 rounded-lg p-1 text-muted transition-colors hover:bg-foreground/5 hover:text-foreground"
               >
                 <X className="h-5 w-5" />
               </button>
 
               {submitted ? (
                 <div className="text-center">
-                  <p className="text-4xl mb-4">🎉</p>
+                  <div
+                    className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent/15 text-2xl"
+                    aria-hidden
+                  >
+                    ✓
+                  </div>
                   <h2
                     id="modal-title"
-                    className="text-xl font-bold text-foreground"
+                    className="font-display text-xl font-bold text-foreground"
                   >
                     You&apos;re on the list!
                   </h2>
-                  <p className="mt-2 text-foreground/60">
+                  <p className="mt-2 text-muted">
                     We&apos;ll notify you when MyQuest launches.
                   </p>
                 </div>
               ) : (
                 <>
                   <div className="text-center">
-                    <p className="text-4xl mb-2">🚀</p>
+                    <p className="mb-2 text-sm font-bold uppercase tracking-[0.18em] text-primary">
+                      Coming soon
+                    </p>
                     <h2
                       id="modal-title"
-                      className="text-2xl font-bold text-foreground"
+                      className="font-display text-2xl font-bold text-foreground"
                     >
-                      Coming Soon
+                      Join the waitlist
                     </h2>
-                    <p className="mt-2 text-foreground/60">
-                      MyQuest is launching soon. Join the waitlist to get early
-                      access.
+                    <p className="mt-2 text-muted">
+                      MyQuest is launching soon. Get early access to discover
+                      and host nearby quests.
                     </p>
                   </div>
                   <form onSubmit={handleSubmit} className="mt-6 space-y-4">
@@ -126,7 +133,7 @@ export function ComingSoonModal() {
                       required
                       disabled={isSubmitting}
                       aria-label="Email address"
-                      className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-foreground placeholder:text-foreground/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="w-full rounded-2xl border border-foreground/12 bg-background px-4 py-3 text-foreground placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-60"
                     />
                     <input
                       type="text"
@@ -139,7 +146,7 @@ export function ComingSoonModal() {
                     {errorMessage && (
                       <p
                         role="alert"
-                        className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+                        className="rounded-2xl border border-coral/25 bg-coral/10 px-4 py-3 text-sm text-[#b53a2e]"
                       >
                         {errorMessage}
                       </p>

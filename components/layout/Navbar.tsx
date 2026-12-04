@@ -21,19 +21,24 @@ export function Navbar() {
         className={cn(
           "mx-auto flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 sm:px-6",
           scrolled
-            ? "glass border border-white/10 shadow-lg shadow-black/20 backdrop-blur-xl"
+            ? "border border-foreground/10 bg-white/85 shadow-lg shadow-primary/10 backdrop-blur-xl"
             : "bg-transparent"
         )}
         aria-label="Main navigation"
       >
-        <Logo priority href="#" />
+        <Logo priority href="#" inverted={!scrolled && !mobileOpen} />
 
         <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="cursor-pointer text-sm text-foreground/70 transition-colors hover:text-foreground"
+                className={cn(
+                  "cursor-pointer text-sm font-semibold transition-colors",
+                  scrolled
+                    ? "text-foreground/70 hover:text-foreground"
+                    : "text-white/85 hover:text-white"
+                )}
               >
                 {link.label}
               </a>
@@ -42,12 +47,17 @@ export function Navbar() {
         </ul>
 
         <div className="hidden lg:block">
-          <Button onClick={openModal}>Get Early Access</Button>
+          <Button onClick={openModal} variant={scrolled ? "primary" : "sun"}>
+            Join Waitlist
+          </Button>
         </div>
 
         <button
           type="button"
-          className="cursor-pointer rounded-lg p-2 text-foreground lg:hidden"
+          className={cn(
+            "cursor-pointer rounded-lg p-2 lg:hidden",
+            scrolled || mobileOpen ? "text-foreground" : "text-white"
+          )}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
@@ -60,7 +70,7 @@ export function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass mx-auto mt-2 max-w-6xl rounded-2xl p-4 lg:hidden"
+          className="mx-auto mt-2 max-w-6xl rounded-2xl border border-foreground/10 bg-white/95 p-4 shadow-xl backdrop-blur-xl lg:hidden"
         >
           <ul className="space-y-3">
             {navLinks.map((link) => (
@@ -68,7 +78,7 @@ export function Navbar() {
                 <a
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block cursor-pointer py-2 text-foreground/80 hover:text-foreground"
+                  className="block cursor-pointer py-2 font-semibold text-foreground/80 hover:text-foreground"
                 >
                   {link.label}
                 </a>
@@ -76,7 +86,7 @@ export function Navbar() {
             ))}
           </ul>
           <Button onClick={openModal} className="mt-4 w-full">
-            Get Early Access
+            Join Waitlist
           </Button>
         </motion.div>
       )}

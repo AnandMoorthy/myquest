@@ -7,6 +7,7 @@ type LogoProps = {
   className?: string;
   priority?: boolean;
   href?: string;
+  inverted?: boolean;
 };
 
 export function Logo({
@@ -14,6 +15,7 @@ export function Logo({
   className,
   priority = false,
   href = "#",
+  inverted = false,
 }: LogoProps) {
   const content = (
     <>
@@ -30,10 +32,21 @@ export function Logo({
       />
       {variant === "full" && (
         <span className="flex flex-col items-start leading-tight">
-          <span className="text-lg font-bold tracking-tight text-foreground">
-            My<span className="text-primary">Quest</span>
+          <span
+            className={cn(
+              "font-display text-lg font-bold tracking-tight",
+              inverted ? "text-white" : "text-foreground"
+            )}
+          >
+            My
+            <span className={inverted ? "text-sun" : "text-primary"}>Quest</span>
           </span>
-          <span className="text-[11px] font-medium tracking-wide text-foreground/50">
+          <span
+            className={cn(
+              "text-[11px] font-semibold tracking-wide",
+              inverted ? "text-white/75" : "text-muted"
+            )}
+          >
             Discover. Join. Host.
           </span>
         </span>
@@ -45,7 +58,8 @@ export function Logo({
     <a
       href={href}
       className={cn(
-        "flex cursor-pointer items-center gap-2.5 font-bold text-foreground",
+        "flex cursor-pointer items-center gap-2.5 font-bold",
+        inverted ? "text-white" : "text-foreground",
         className
       )}
     >
